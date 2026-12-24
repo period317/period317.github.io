@@ -39,6 +39,26 @@ footer{margin-top:36px;color:var(--sub);font-size:13px}
   h2{break-after:avoid;margin-top:24px}
   #films{break-before:page}
 }
+html{scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:13px 10px;color:var(--sub);text-decoration:none;white-space:nowrap;font-weight:600;font-size:14px}
+nav a:hover{color:var(--blue)}
+section,h2{scroll-margin-top:60px}
+.tablebox{background:#fff;border-radius:16px;overflow-x:auto;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.tablebox table{min-width:760px}
+td.school{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:4px}
+.t-off{background:#e8f3ff;color:var(--blue)}.t-aca{background:#f2f4f6;color:var(--sub)}.t-unc{background:#fff4e5;color:#b25e00}
+.notice{background:#fff4e5;color:#8a4600;border-radius:14px;padding:16px 20px;margin-top:40px}
+.card .meta{color:var(--sub);font-size:13px;margin-bottom:12px}
+.card h4{margin:14px 0 4px;font-size:13px;color:var(--blue)}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:6px 0 2px}
+.bar i{display:block}.bar .p{background:var(--blue)}.bar .g{background:#9ec5fb}.bar .m{background:#c9d1dc}
+.legend{font-size:12px;color:var(--sub)}
+.insight{background:#fff;border-radius:16px;padding:8px 24px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.insight li{margin:12px 0}.src li{margin:3px 0}.src a{color:var(--blue);text-decoration:none}
+@media print{nav,#src{display:none}.tablebox table{min-width:0}.tablebox,.insight{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
 <body>
@@ -46,9 +66,11 @@ footer{margin-top:36px;color:var(--sub);font-size:13px}
   <h1>영화과 준비 로드맵</h1>
   <p>앞으로 10월 중순까지 우리가 배울 것 · 피리어드 영화과외</p>
 </div></header>
+<nav><div class="wrap"><a href="#study">배우는 것</a><a href="#films">영화</a><a href="#books">단편집</a><a href="#compare">전형 비교</a><a href="#task">실기 과제</a><a href="#schools">면접 후기</a><a href="#gpa">내신</a><a href="#insight">정리</a><a href="#src">출처</a></div></nav>
+
 <main class="wrap">
 
-<h2>1. 과목별로 배우는 것</h2>
+<h2 id="study">과목별로 배우는 것</h2>
 <div class="grid">
   <div class="card"><span class="step">1 · 최소 4주 + 매주 과제</span><h3>이야기 쓰기</h3>
     <span class="chip">국민대</span><span class="chip">세종대</span><span class="chip">단국대</span><span class="chip">성결대</span>
@@ -70,7 +92,7 @@ footer{margin-top:36px;color:var(--sub);font-size:13px}
     <ul><li>수시로 업데이트</li><li>영화 이야기를 할 수 있게 매주 볼 영화 안내</li></ul></div>
 </div>
 
-<h2 id="films">2. 취향 찾기 영화</h2>
+<h2 id="films">취향 찾기 영화</h2>
 <p class="lead">좋고 싫음에 정답은 없어요. 한 편을 볼 때마다 <b>별점, 기억에 남는 장면 하나, 그 이유</b>를 적어 주세요. 별로였던 영화도 이유를 적으면 좋은 자료가 됩니다.</p>
 <div class="box"><table>
   <tr><th>#</th><th>영화</th><th>이런 점을 보세요</th><th class="blank">별점 · 장면 · 이유</th></tr>
@@ -95,7 +117,7 @@ footer{margin-top:36px;color:var(--sub);font-size:13px}
   <tr><td>15</td><td><b>더 스퀘어</b><br>루벤 외스틀룬드, 2017</td><td>불편한 상황을 길게 끄는 장면</td><td></td></tr>
   <tr><td>16</td><td><b>슬픔의 삼각형</b><br>루벤 외스틀룬드, 2022</td><td>상황이 바뀌면 권력이 어떻게 바뀌는가</td><td></td></tr>
 </table></div>
-<h2>3. 추가 추천</h2>
+<h2>추가 추천</h2>
 <div class="box"><table>
   <tr><th>#</th><th>영화</th><th>이런 점을 보세요</th><th class="blank">별점 · 장면 · 이유</th></tr>
   <tr><th colspan="4">함께 보면 좋은 작품</th></tr>
@@ -111,7 +133,7 @@ footer{margin-top:36px;color:var(--sub);font-size:13px}
 </table></div>
 <p class="lead" style="margin-top:14px">다 보고 나면: 가장 좋았던 3편과 가장 힘들었던 1편을 골라 이유를 이야기해 봐요. 그게 면접지의 출발점이 됩니다.</p>
 
-<h2>4. 단편집</h2>
+<h2 id="books">단편집</h2>
 <p class="lead">한 권을 다 읽지 않아도 괜찮아요. 마음에 든 <b>단편 한 편을 골라 한 줄 줄거리, 기억에 남는 문장, 영화로 만든다면 첫 장면</b>을 적어 보세요.</p>
 <div class="box"><table>
   <tr><th>#</th><th>책</th><th>이런 점을 보세요</th><th class="blank">단편 · 한 줄 · 첫 장면</th></tr>
@@ -120,6 +142,150 @@ footer{margin-top:36px;color:var(--sub);font-size:13px}
   <tr><td>3</td><td><b>우리가 빛의 속도로 갈 수 없다면</b><br>김초엽</td><td>과학적 설정이 감정이 되는 방식</td><td></td></tr>
   <tr><td>4</td><td><b>쥬디 할머니</b><br>박완서</td><td>평범한 사람의 속마음을 들춰내는 시선</td><td></td></tr>
 </table></div>
+
+<div class="notice">
+  <b>이 자료를 볼 때 알아둘 점.</b> 27학년도 <b>입학자</b>의 평균 내신은 아직 발표되지 않았습니다(2027년 초 발표). 영화과는 실기 비중이 커서 학교가 학과별 등급을 거의 공개하지 않기도 합니다. 아래 수치 중 상당수는 입시 학원 정리 자료라서, <b>원서를 쓰기 전에는 반드시 각 학교 모집요강으로 다시 확인</b>하세요.
+  <br><span class="tag t-off">공식</span> 모집요강·시행계획 확인 &nbsp; <span class="tag t-aca">학원</span> 학원 블로그 정리 &nbsp; <span class="tag t-unc">불확실</span> 자료끼리 어긋남
+</div>
+
+<section id="compare">
+  <h2>전형 구조 비교</h2>
+  <p class="lead">영화과는 실기 위주라 내신 반영 비율이 낮고, 학교마다 구조 차이가 큽니다.</p>
+  <div class="tablebox"><table>
+    <tr><th>학교</th><th>모집</th><th>반영 비율</th><th>내신 반영 교과</th><th>수능최저</th></tr>
+    <tr><td class="school">국민대</td><td>13명</td><td>1단계 실기 70 + 교과 30 (5배수)<br>2단계 1단계 70 + 면접 30</td><td>국어·영어 85%, 진로선택 15%</td><td>없음</td></tr>
+    <tr><td class="school">숭실대</td><td>연출 22명<br>(연기 16명 별도)</td><td>1단계 실기 60 + 교과 40 (3배수) <span class="tag t-unc">불확실</span><br>비율 변경 이력 있음</td><td>국35·영35·수15·사탐15 <span class="tag t-aca">학원</span><br>2026 요강엔 "참고용, 실기에서 환산" 문구도 있음</td><td>확인 못 함</td></tr>
+    <tr><td class="school">세종대</td><td>23명(학원) 또는 6명(후기) <span class="tag t-unc">불확실</span></td><td>1단계 실기 100 (5배수)<br>2단계 실기 60 + 교과 40<br><span class="tag t-unc">배수 5·6·10배수로 갈림</span></td><td>국어·영어</td><td>없는 것으로 보임</td></tr>
+    <tr><td class="school">단국대 (죽전)</td><td>7명<br>경쟁률 109.43:1</td><td>1단계 실기 80 + 교과 15 + 출결 5 (3배수)<br>2단계 1단계 70 + 면접 30 <span class="tag t-off">공식</span></td><td>국어·영어·사회</td><td>없음</td></tr>
+    <tr><td class="school">용인대</td><td>18명</td><td>교과 30 + 실기 70, 한 번에 합산</td><td>확인 못 함</td><td>확인 못 함</td></tr>
+    <tr><td class="school">서경대</td><td>30명</td><td><b>1단계 교과 100%</b> (60명 선발)<br>2단계 교과 20 + 실기 80</td><td>국·영·수·사 각 25%<br>교과별 상위 3과목</td><td>없음</td></tr>
+    <tr><td class="school">성결대</td><td>21~23명 <span class="tag t-unc">불확실</span></td><td>교과 20 + 실기 80 일괄합산 <span class="tag t-off">공식</span></td><td>국·수·영·사·과·한국사 중 상위 12과목<br>진로선택 제외</td><td>없음 <span class="tag t-off">공식</span></td></tr>
+    <tr><td class="school">수원대</td><td>18명</td><td>교과 30(명목) + 실기 70 일괄합산 <span class="tag t-off">공식</span></td><td>상위 2개 영역, 영역별 상위 5과목</td><td>없음 <span class="tag t-off">공식</span></td></tr>
+  </table></div>
+
+  <h3 style="margin:26px 0 8px;font-size:16px">교과 반영 비중 한눈에 (확인된 범위)</h3>
+  <div class="tablebox" style="padding:18px 22px">
+    <div class="legend">■ 파랑 = 교과 &nbsp;■ 연파랑 = 출결 &nbsp;■ 회색 = 실기·면접</div>
+    <div style="margin-top:10px">
+      <div>국민대 · 1단계 30%<div class="bar"><i class="p" style="width:30%"></i><i class="m" style="width:70%"></i></div></div>
+      <div>숭실대 · 1단계 40% (학원) <div class="bar"><i class="p" style="width:40%"></i><i class="m" style="width:60%"></i></div></div>
+      <div>세종대 · 2단계 40% (1단계는 0%)<div class="bar"><i class="p" style="width:40%"></i><i class="m" style="width:60%"></i></div></div>
+      <div>단국대 · 1단계 15% + 출결 5%<div class="bar"><i class="p" style="width:15%"></i><i class="g" style="width:5%"></i><i class="m" style="width:80%"></i></div></div>
+      <div>용인대 · 30%<div class="bar"><i class="p" style="width:30%"></i><i class="m" style="width:70%"></i></div></div>
+      <div>서경대 · 1단계 100% / 2단계 20%<div class="bar"><i class="p" style="width:100%"></i></div></div>
+      <div>성결대 · 20%<div class="bar"><i class="p" style="width:20%"></i><i class="m" style="width:80%"></i></div></div>
+      <div>수원대 · 30%<div class="bar"><i class="p" style="width:30%"></i><i class="m" style="width:70%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="task">
+  <h2>실기 과제와 기출</h2>
+  <p class="lead">글쓰기형(국민·세종·단국·성결)과 시나리오 분석 구술형(용인·서경·수원)으로 나뉩니다. 숭실대는 두 유형이 섞여 있습니다.</p>
+  <div class="tablebox"><table>
+    <tr><th>학교</th><th>1단계</th><th>2단계 / 면접</th><th>기출 예시</th></tr>
+    <tr><td class="school">국민대</td><td>시를 읽고 기승전결 스토리로 재구성하는 글쓰기 (90분)</td><td>작품집(시놉시스 또는 포스터·스틸컷)으로 개별 구술면접</td><td>황지우 〈너를 기다리는 동안〉(2026), 이기영 〈옥외계단〉(2025), 기형도 〈엄마 걱정〉(2024), 정호승 〈첫 눈이 가장 먼저 내리는 곳〉(2023)</td></tr>
+    <tr><td class="school">숭실대</td><td>제시 자료로 이야기를 만들어 한 장면 설명 (3분 30초 이내), 구상 20분</td><td>영상 자료를 보고 비평 (6분 30초 이내)</td><td>영화 스틸컷 2장 + 제시어 '플러팅' (연도 불명)</td></tr>
+    <tr><td class="school">세종대</td><td>스토리구성 글쓰기 3시간, 제시어·사진 바탕</td><td>쓴 스토리 발표 + 질의응답 (5분 이내)</td><td>2025 "문자 메시지", 2024 "영화배우", 2023 "지하철", 2022 "시간 여행"</td></tr>
+    <tr><td class="school">단국대</td><td>이야기구성 3시간, 1,600자 내외, 시간·공간 범주 안에서 키워드로 이야기 완성</td><td>면접위원 2~3명, 약 7분</td><td>2025 키워드 "배신, 폭소, 어버이"</td></tr>
+    <tr><td class="school">용인대</td><td>A4 한 장 시나리오 분석 후 장면화 구술 (4분 이내)</td><td>같은 자리에서 질의응답</td><td>최근 기출 시나리오 내용은 못 찾음</td></tr>
+    <tr><td class="school">서경대</td><td>추첨한 시나리오 A4 한 장 분석 + 질의응답 (약 5분)</td><td>이미지·플롯으로 한 줄 로그라인 필기 50분 + 창작 질의응답 (약 4분)</td><td>2단계 구체 기출은 못 찾음</td></tr>
+    <tr><td class="school">성결대</td><td>제시어에 아이러니·딜레마가 느껴지는 장면 구성 40분 후 구술 <span class="tag t-off">공식</span></td><td>자유문답</td><td>"아파트 부녀회장 / 자살하려는 청년", "유명한 정치인 / 음식 속 벌레"</td></tr>
+    <tr><td class="school">수원대</td><td>시나리오 한 부분의 캐릭터·촬영기법·사운드 분석 (5분 이내) <span class="tag t-off">공식</span></td><td>교수 면접</td><td>2027은 「터미네이터 3」로 추정 (후기 작성자도 불확실), 2016은 「지구를 지켜라」</td></tr>
+  </table></div>
+</section>
+
+<section id="schools">
+  <h2>학교별 면접 후기와 질문</h2>
+  <p class="lead">최근 후기는 거의 없고, 질문 원문이 남은 건 대부분 2016~2021년 개인 후기입니다.</p>
+  <div class="grid">
+    <div class="card"><h3>국민대</h3><div class="meta">공연예술학부 영화전공 · 후기 2021</div>
+      <ul><li>"코로나로 영화관을 찾는 사람이 줄었는데 영화산업은 어떻게 될까?"</li><li>"유튜브·인스타로 영상을 즐기는 사람이 많은 이유는?"</li><li>졸업 후 계획</li></ul>
+      <h4>분위기</h4><ul><li>평범했다는 평</li></ul></div>
+    <div class="card"><h3>숭실대</h3><div class="meta">영화예술전공 연출 · 2027 최초합 후기</div>
+      <ul><li>교수가 "공부 잘해요?"라고 묻기에 아쉬운 과목을 솔직히 말했더니 분위기가 좋아짐</li><li>1차 면접: 에세이의 부족한 점</li><li>2차 면접: 좋아하는 것을 진솔하게</li></ul>
+      <h4>참고</h4><ul><li>교수 인터뷰에 "당황했을 때 진짜 모습이 나온다"는 취지의 발언</li></ul></div>
+    <div class="card"><h3>세종대</h3><div class="meta">영화예술학과 · 후기 ~2020</div>
+      <ul><li>"사회생활을 하셨죠?" 등 지원자 본인에 관한 질문 多</li><li>취미를 묻고 꼬리질문</li><li>2020 후기: 마지막 질문이 『기생충』</li></ul>
+      <h4>참고</h4><ul><li>압박면접 사례는 못 찾음</li></ul></div>
+    <div class="card"><h3>단국대</h3><div class="meta">영화전공 · 후기 2020</div>
+      <ul><li>질문 20개 안팎, 면접관이 말을 자주 끊고 되물음</li><li>"제시문 주인공이 따로 있는데 다른 인물을 잡은 이유"</li><li>"이미 찍은 영화가 있는지"</li><li>"읽은 인문학 서적과 그 주장"</li><li>"최근 본 영화 추천"</li><li>"만들고 싶은 영화의 시나리오 내용"</li></ul>
+      <h4>참고</h4><ul><li>학원은 2차를 '압박 면접'이라 부르지만 구체 사례는 없음</li></ul></div>
+    <div class="card"><h3>용인대</h3><div class="meta">후기 부족</div>
+      <ul><li>영화에 대한 본인의 생각과 경험 중심 (질문 원문 없음)</li><li>2015 편입 후기: "앞으로 만들고 싶은 영화의 주제와 내용", "영화 예술의 배경"</li></ul></div>
+    <div class="card"><h3>서경대</h3><div class="meta">후기 2016 · 2017 · 2026</div>
+      <ul><li>지원 동기</li><li>"영화를 하게 된 계기를 하나의 사건으로 말해보라"</li><li>시나리오 인물 분석, 만들고 싶은 작품</li><li>2026: 좋아하는 영화에 대한 질문</li></ul>
+      <h4>분위기</h4><ul><li>면접관 5명이 경청했다는 후기 vs 2017 "냉랭했다" (엇갈림)</li><li>2026: 1차 발표 3일 뒤 2차라 급하게 준비해야 했음</li></ul></div>
+    <div class="card"><h3>성결대</h3><div class="meta">후기 2017 · 2026</div>
+      <ul><li>재수 여부</li><li>최근 극장에서 본 영화와 감독의 메시지</li><li>긴장된 상황을 카메라로 어떻게 찍을지</li></ul>
+      <h4>불확실</h4><ul><li>2026 후기는 제시어 2개로 이야기 피칭 후 면접, 다른 후기는 3개 → 어긋남</li></ul></div>
+    <div class="card"><h3>수원대</h3><div class="meta">후기 2016 · 2027 최초합</div>
+      <ul><li>2027: "연출 말고 할 줄 아는 것", 촬영 방법 질문</li><li>2016: 시나리오 속 공간·음향·조명 활용, 영화 제작 경험, 좋아하는 감독</li></ul>
+      <h4>분위기</h4><ul><li>편안했다는 평</li></ul></div>
+  </div>
+  <p class="lead" style="margin-top:16px">공통으로 묻는 것: 지원 동기 · 좋아하는 영화·감독 · 만들고 싶은 영화 · 본인이 쓴 글의 의도</p>
+</section>
+
+<section id="gpa">
+  <h2>합격 내신에 대한 사람들의 추정</h2>
+  <p class="lead">공식 통계는 없고 전부 학원·후기 의견입니다.</p>
+  <div class="tablebox"><table>
+    <tr><th>학교</th><th>의견·사례</th><th>출처 성격</th></tr>
+    <tr><td class="school">영화과 전반</td><td>4등급대면 대부분 실기 전형 지원 가능, 5등급대부터는 실기로 뒤집어야 하는 구간. 3등급대면 국민대 등 검토 가능</td><td><span class="tag t-aca">학원</span></td></tr>
+    <tr><td class="school">국민대</td><td>"합격생 평균으로 최소 4등급은 확보해야 안정적". 다만 실기로 승부가 되는 학교라 내신만으로 떨어뜨리진 않는다</td><td><span class="tag t-aca">학원</span></td></tr>
+    <tr><td class="school">숭실대</td><td>입학처 통계 PDF의 <b>주요교과 평균 3.86</b> (모집 22 / 지원 1,186 / 53.9:1) — 학년도 불명확한 참고치. 2023 후기에 4등급 합격 사례, 내신을 탄탄히 유지한 학생이 합격했다는 옛 기사도 있음</td><td><span class="tag t-off">공식</span> <span class="tag t-unc">학년도 불명</span></td></tr>
+    <tr><td class="school">세종대</td><td>입결 비공개. 필름스테이션은 "내신 5등급도 1차 합격"이라 홍보. 1단계는 실기 100%라 내신 영향 없음, 2단계에서 교과 40%</td><td><span class="tag t-aca">학원</span></td></tr>
+    <tr><td class="school">단국대</td><td>"5등급도 합격 사례는 있지만 4등급 이상을 목표로". 성적 구간은 세종대보다 한 칸 뒤라는 의견</td><td><span class="tag t-aca">학원</span></td></tr>
+    <tr><td class="school">용인대</td><td>5등급대도 검토 가능한 학교로 분류. 2024 커뮤니티 글에 5등급 후반 합격 사례</td><td><span class="tag t-unc">출처 불확실</span></td></tr>
+    <tr><td class="school">서경대</td><td>1단계가 학생부 100%라 내신이 먼저 작동. 학원은 상위 3과목 평균 5등급 이내를 현실적 기준으로 보나, 같은 글에 6등급 안쪽 표현도 있어 일관되지 않음. 2017 합격자 내신 4.5라는 요약(원문 미확인)</td><td><span class="tag t-aca">학원</span> <span class="tag t-unc">불일치</span></td></tr>
+    <tr><td class="school">성결대·수원대</td><td>영화과 전용 등급 사례 없음. 5등급대에서도 검토 가능하다는 의견만. 성결대는 반영 과목이 많아 이수 과목 구성에 따라 유불리</td><td><span class="tag t-aca">학원</span></td></tr>
+  </table></div>
+</section>
+
+<section id="insight">
+  <h2>조사에서 읽히는 것</h2>
+  <div class="insight"><ul>
+    <li><b>서경대</b>는 1단계가 내신 100%라 내신 컷오프가 실기보다 먼저 작동하는, 8개교 중 가장 특이한 구조입니다.</li>
+    <li>교과 반영이 높은 곳은 <b>세종대(2단계 40%)·숭실대(1단계 40%, 학원 정리)</b>, 낮은 곳은 <b>단국대(15%)·성결대(20%)</b>입니다.</li>
+    <li>학생이 쓰는 글이 평가 대상인 곳(국민·세종·단국·성결)과 시나리오를 분석·구술하는 곳(용인·서경·수원)으로 나뉘어, <b>준비 방식이 다릅니다.</b></li>
+    <li>경쟁률은 40~110:1로 매우 높아 평균 등급보다 <b>실기 경쟁이 합불을 가르는 구조</b>로 보입니다.</li>
+    <li>확신할 수 있는 건 <b>"내신 4~5등급대도 실기로 붙은 사례가 있다"</b> 정도입니다. 학교별 정확한 컷은 근거가 없습니다.</li>
+  </ul></div>
+</section>
+
+<section id="missing">
+  <h2>못 찾은 것 · 확인 필요</h2>
+  <div class="insight"><ul>
+    <li>네이버 블로그·오르비·디시·카페의 "몇 등급 합격" 글은 검색에 걸리지 않았습니다.</li>
+    <li>최근 2~3년 면접 후기는 국민대·용인대·서경대·성결대에서 거의 없습니다.</li>
+    <li>자료끼리 어긋나 확정 못 한 것: <b>숭실대 반영 비율, 성결대 모집인원, 세종대 모집인원·배수</b></li>
+    <li>숭실대 입학처 PDF는 이미지 스캔이라 표를 읽지 못했습니다. 수원대 2026 수시 결과 파일에 학과별 수치가 있을 가능성이 높지만 열어보지 못했습니다.</li>
+    <li>→ 위 항목은 각 학교 입학처 모집요강 PDF로 직접 대조가 필요합니다.</li>
+  </ul></div>
+</section>
+
+<section id="src">
+  <h2>출처</h2>
+  <div class="insight src"><ul>
+    <li><a href="https://www.lesson4karts.com/admission/seoul-gyeonggi-film-major-2027">레슨포케이아트: 2027 수도권 영화과 총정리</a></li>
+    <li><a href="https://www.lesson4karts.com/admission/kookmin-film-2027-admission-2">레슨포케이아트: 2027 국민대 영화과 전형</a></li>
+    <li><a href="https://www.lesson4karts.com/admission/film-susi-practical-schedule-2027">레슨포케이아트: 영화과 수시 실기 일정 2027</a></li>
+    <li><a href="https://www.lesson4karts.com/admission/sejong-film-storytelling-past-exams">레슨포케이아트: 세종대 기출</a></li>
+    <li><a href="https://www.lesson4karts.com/admission/dankook-film-2027-susi-competition-rate">레슨포케이아트: 단국대 2027 경쟁률</a></li>
+    <li><a href="https://www.lesson4karts.com/admission/seokyeong-film-2027-admission">레슨포케이아트: 서경대 2027</a></li>
+    <li><a href="https://www.lesson4karts.com/admission/film-admission-gpa-strategy-2027">레슨포케이아트: 내신 등급별 원서 전략</a></li>
+    <li><a href="https://staffstudy.com/?kboard_content_redirect=633">스탭스터디: 단국대 후기</a></li>
+    <li><a href="https://staffstudy.com/?kboard_content_redirect=1213">스탭스터디: 국민대 후기</a></li>
+    <li><a href="https://staffstudy.com/?kboard_content_redirect=1047">스탭스터디: 수원대 후기</a></li>
+    <li><a href="https://staffstudy.com/?kboard_content_redirect=1094">스탭스터디: 성결대 후기</a></li>
+    <li><a href="https://ipsi.suwon.ac.kr/upload_data/guide/1787878393_6045.pdf">수원대 2027 수시 모집요강</a></li>
+    <li><a href="https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2025/%EC%84%B1%EA%B2%B0%EB%8C%80%ED%95%99%EA%B5%90/%EC%84%B1%EA%B2%B0%EB%8C%80%ED%95%99%EA%B5%90_2026%ED%95%99%EB%85%84%EB%8F%84_%EC%88%98%EC%8B%9C%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf">성결대 2026 수시 모집요강</a></li>
+    <li><a href="https://www.majormap.net/tip/184/interview/major/584">메이저맵: 세종대 연출전공 면접 후기</a></li>
+    <li><a href="https://cine21.com/news/view/?mag_id=110621">씨네21: 단국대 영화전공 경쟁률</a></li>
+    <li><a href="https://www.lesson4karts.com/review/2027-%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EC%98%81%ED%99%94%EC%98%88%EC%88%A0%EC%A0%84%EA%B3%B5-%EC%88%98%EC%8B%9C-%EA%B9%80%EC%84%B8%ED%9D%AC">레슨포케이아트: 숭실대 2027 합격 후기</a></li>
+    <li><a href="https://iphak.ssu.ac.kr/upload/SSU(1)_26051116627.pdf">숭실대 입학전형 통계 (PDF)</a></li>
+  </ul></div>
+</section>
 
 <footer>학교별 실기 유형은 2027학년도 자료 기준입니다. 지원할 해의 모집요강이 발표되면(5월 전후) 일정과 내용이 바뀔 수 있어요.</footer>
 </main>
